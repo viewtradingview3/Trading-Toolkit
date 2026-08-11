@@ -1,0 +1,38 @@
+TRADING TOOLKIT PRO - COMMUNITY + THEME UPGRADE
+
+Included in this build:
+- Desktop sidebar collapse / expand button with saved preference
+- Mobile hamburger menu remains enabled
+- Settings: Light / Dark / System appearance modes with saved preference
+- Community page for all signed-in users
+- Real-time text chat using Firebase Firestore
+- Photo sharing in Community with automatic browser compression
+- Users can delete their own Community messages
+- User profile name/photo shown with Community messages
+- Login footer: Powered by Tasawar
+- User-facing validation text standardized to English
+
+IMPORTANT FIREBASE STEP
+After uploading this project, copy the included firestore.rules file into:
+Firebase Console -> Firestore Database -> Rules -> Publish
+
+The Community photo feature in this version stores compressed images directly with the message in Firestore,
+so Firebase Storage is NOT required.
+
+Recommended maximum source photo size: 10 MB. The app compresses images before sending.
+
+COMMUNITY PRO UPGRADE
+- Unread Community badge in sidebar and mobile menu.
+- Search messages.
+- Reply to messages.
+- Edit your own text messages.
+- Delete your own messages.
+- Message reactions: Like, Heart, Fire, Target.
+- Typing indicator.
+- Today / Yesterday date separators.
+- Full-screen photo viewer.
+- Existing text and compressed photo sharing retained.
+
+IMPORTANT FIREBASE STEP
+After deployment, copy firestore.rules into Firebase Console > Firestore Database > Rules and Publish.
+The new rules are required for reactions, typing status and message editing.

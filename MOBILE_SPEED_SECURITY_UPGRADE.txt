@@ -1,0 +1,11 @@
+Trading Toolkit Upgrade
+
+- Community text sending optimized by throttling typing writes and loading only latest 100 messages.
+- Composer clears immediately after Send for faster perceived response.
+- Mobile navigation changed to compact three-dot popover menu.
+- Additional mobile layout polish added across pages.
+- Registration restricted to @gmail.com accounts.
+- New accounts receive Firebase email verification and cannot enter the workspace until verified.
+- Firestore rules require a verified Gmail token for private/user/community data.
+
+IMPORTANT: Publish the included firestore.rules in Firebase Console after deployment.

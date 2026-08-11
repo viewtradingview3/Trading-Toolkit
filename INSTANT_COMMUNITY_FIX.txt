@@ -1,0 +1,9 @@
+INSTANT COMMUNITY SEND FIX
+
+- Community text messages now appear immediately on screen using optimistic UI.
+- Firestore acknowledgement runs in the background instead of blocking the composer.
+- Message createdAt uses a local Timestamp for instant query ordering; serverCreatedAt is also saved for backend time.
+- Message edits also update immediately and sync in the background.
+- If a Firestore write fails, the optimistic message is removed and the composer content is restored.
+
+No Firebase rule change is required specifically for this speed patch beyond the latest verified-Gmail Community rules already supplied.

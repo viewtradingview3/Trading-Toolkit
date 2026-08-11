@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verifiedGmail() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.matches('^[A-Za-z0-9._%+\\-]+@gmail\\.com$');
+    }
+
+    match /users/{userId}/{document=**} {
+      allow read, write: if verifiedGmail() && request.auth.uid == userId;
+    }
+
+    match /community/main/messages/{messageId} {
+      allow read: if verifiedGmail();
+      allow create: if verifiedGmail()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.displayName is string
+                    && request.resource.data.text is string
+                    && request.resource.data.imageDataUrl is string;
+      allow update: if verifiedGmail()
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.uid == resource.data.uid;
+      allow delete: if verifiedGmail() && resource.data.uid == request.auth.uid;
+    }
+
+    match /communityReactions/{reactionId} {
+      allow read: if verifiedGmail();
+      allow create, update: if verifiedGmail()
+                            && request.resource.data.uid == request.auth.uid
+                            && request.resource.data.messageId is string
+                            && request.resource.data.emoji is string;
+      allow delete: if verifiedGmail() && resource.data.uid == request.auth.uid;
+    }
+
+    match /community/main/typing/{userId} {
+      allow read: if verifiedGmail();
+      allow create, update: if verifiedGmail()
+                            && request.auth.uid == userId
+                            && request.resource.data.uid == request.auth.uid;
+      allow delete: if verifiedGmail() && request.auth.uid == userId;
+    }
+  }
+}
